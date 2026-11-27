@@ -134,7 +134,7 @@ add_expression_col <- function(
       df_expr,
       expression = glue(
         "list(
-            log[e]*(BF['01'])=='{format_value(-log(bf10), .env$digits)}',
+            log[e]*(BF['01'])=='{.to_char(-log(bf10), .env$digits)}',
             {es.text}^'posterior'=='{estimate}',
             CI['{conf.level}']^{conf.method}~'['*'{conf.low}', '{conf.high}'*']',
             {prior.distribution}=='{prior.scale}')"

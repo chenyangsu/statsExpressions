@@ -148,7 +148,7 @@ pairwise_comparisons <- function(
       filter(term == "Difference") |>
       mutate(
         expression = glue(
-          "list(log[e]*(BF['01'])=='{format_value(-log(bf10), .env$digits)}')"
+          "list(log[e]*(BF['01'])=='{.to_char(-log(bf10), .env$digits)}')"
         ),
         test = "Student's t"
       )
@@ -190,7 +190,7 @@ pairwise_comparisons <- function(
     p.adjust.method = method_label,
     test = .env$test,
     expression = glue(
-      "list(italic(p)[{.env$p_subscript}]=='{format_value(p.value.adj, .env$digits)}')"
+      "list(italic(p)[{.env$p_subscript}]=='{.to_char(p.value.adj, .env$digits)}')"
     )
   )
 }
